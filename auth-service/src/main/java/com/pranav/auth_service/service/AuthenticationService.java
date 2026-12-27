@@ -48,7 +48,7 @@ public class AuthenticationService {
                 .provider(AuthProvider.LOCAL)
                 .build();
 
-        userRepository.save(user);
+        // userRepository.save(user);
 
         // Send OTP immediately after registration
         otpService.generateAndSendOtp(user.getEmail(), user.getFirstName());
@@ -73,12 +73,7 @@ public class AuthenticationService {
                 .orElseThrow(() -> new UserNotFoundException(
                         "User not found with email: " + request.getEmail()));
 
-        if (!user.getEmailVerified()) {
-            // Re-send OTP in case it expired
-            otpService.generateAndSendOtp(user.getEmail(), user.getFirstName());
-            throw new IllegalStateException(
-                    "Email not verified. A new OTP has been sent to " + user.getEmail());
-        }
+        
 
         if (user.getStatus() == UserStatus.SUSPENDED ||
                 user.getStatus() == UserStatus.BLOCKED) {
@@ -87,7 +82,7 @@ public class AuthenticationService {
                             ". Please contact support.");
         }
 
-        String token = jwtService.generateToken(user);
+        // String token = jwtService.generateToken(user);
         return buildAuthResponse(token, user);
     }
 
